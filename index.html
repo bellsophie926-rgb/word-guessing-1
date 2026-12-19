@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c49">
+<title>语境猜词 · 阅读证据训练</title>
+<style>
+:root{--ink:#182e38;--sub:#536773;--accent:#165e62;--accent2:#d9eeeb;--line:#d9e2e5;--white:#fff;--bg:#f1f5f5;--ok:#14734e;--warn:#a23c32;--focus:#1c78be}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}header{background:#173c49;color:white;padding:18px 22px;position:sticky;top:0;z-index:2}header .inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-size:18px;font-weight:750;letter-spacing:.02em}.brand small{display:block;color:#bbd9dd;font-size:12px;font-weight:400}.tabs{display:flex;gap:5px}.tabs button{background:transparent;border:1px solid #70959e;color:#e4f2f2;border-radius:7px;padding:7px 13px;font-size:14px}.tabs button.active{background:white;color:#173c49;border-color:white;font-weight:700}main{max-width:1120px;margin:27px auto;padding:0 20px 40px}.topline{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}.progress{height:7px;background:#d8e4e4;border-radius:12px;overflow:hidden;flex:1;min-width:100px}.bar{height:100%;background:#238a7d;transition:width .25s}.meta{font-size:13px;color:var(--sub);font-weight:650}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:25px;box-shadow:0 4px 14px #18394707}.section-label{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.07em;margin:0 0 10px}.passage{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,2.3vw,25px);line-height:1.9;margin:4px 0 15px;word-break:normal}.target{font-weight:700;color:#123f48;background:#eef7e1;padding:1px 3px;border-radius:3px}.head{font-size:22px;line-height:1.4;font-weight:750;margin:0 0 10px}.hint{font-size:14px;color:var(--sub);margin:0 0 18px}.steps{display:flex;gap:8px;margin-bottom:15px}.step{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px;font-weight:650;padding:6px 9px;border-radius:6px;background:#edf1f2}.step.on{color:#155c58;background:#d9eeeb}.step.done{color:#376b56;background:#e7f4e9}.option{display:flex;align-items:center;gap:13px;margin:0 0 10px;width:100%;text-align:left;padding:13px 14px;border:1px solid #d4dfe2;border-radius:9px;background:white;color:var(--ink);font-family:system-ui,sans-serif;line-height:1.5;font-size:17px}.option:hover:not(:disabled){border-color:var(--accent);background:#f6fbfa}.letter{display:inline-flex;flex:0 0 29px;height:29px;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#edf2f3;border-radius:6px}.option.selected{border:2px solid var(--accent);background:#eaf6f3;padding:12px 13px}.option.selected .letter{background:var(--accent);color:white}.btn{border:1px solid transparent;background:var(--accent);color:white;padding:11px 18px;border-radius:8px;font-weight:700;min-height:44px}.btn:hover:not(:disabled){background:#114b50}.btn.secondary{background:white;border-color:#b1c4ca;color:var(--accent)}.btn.secondary:hover:not(:disabled){background:#edf6f5}.btn.small{padding:8px 12px;font-size:13px;min-height:36px}.actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}.clue{all:unset;display:inline;cursor:pointer;border-bottom:2px dashed #adbec3;border-radius:4px;line-height:1.9;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 1px}.clue:hover{background:#e6f3f0}.clue.chosen{background:#ffd77c;border-bottom-color:#ad7b13}.clue.correct{background:#d8f0dd;box-shadow:inset 0 -2px #359066}.clue.wrong{background:#ffe0da;box-shadow:inset 0 -2px #cb6255}.clue.missed{background:#fff0c8;box-shadow:inset 0 -2px #b58a2c}.clue.review{cursor:default;border-bottom:0}.notice{padding:12px 14px;background:#edf5f6;border-radius:8px;color:#3c5a64;font-size:14px;margin:12px 0}.result{border:1px solid #cbdeda;border-radius:10px;padding:13px 15px;margin:10px 0;background:#f8fbfa}.result.bad{border-color:#efd3cd;background:#fff8f6}.result strong{display:block;margin-bottom:5px}.goodtext{color:var(--ok)}.badtext{color:var(--warn)}.detail{font-size:14px;color:#344e59;margin:7px 0}.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--sub);font-size:12px;margin-top:12px}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:white;border:1px solid var(--line);padding:15px;border-radius:10px}.stat b{display:block;font-size:28px;line-height:1.3;color:var(--accent)}.stat span{font-size:13px;color:var(--sub)}.report-code{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}.code{letter-spacing:.12em;font:700 25px ui-monospace,SFMono-Regular,Consolas,monospace;background:#e7f2f0;color:#164c52;padding:12px 16px;border-radius:8px;overflow-wrap:anywhere}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #e1e9eb;vertical-align:top}th{background:#edf3f4;white-space:nowrap}td:first-child{font-weight:700;min-width:140px}td small{color:var(--sub);display:block}.report-row{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 14px;background:#fff}.report-row summary{cursor:pointer;list-style:none;padding:13px 0;display:flex;gap:9px;align-items:center;justify-content:space-between}.report-row summary::-webkit-details-marker{display:none}.mark{color:var(--accent);font-weight:700;font-size:12px;white-space:nowrap}.scoreline{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:10px 0}.teacher-input{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.teacher-input input{padding:11px 12px;border:1px solid #b0c5ca;border-radius:8px;min-width:220px;text-transform:uppercase;letter-spacing:.1em}.footer{color:var(--sub);font-size:12px;margin-top:22px}.status{font-size:13px;color:var(--sub);min-height:1.4em}.screenreader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.report-head{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}.evidence-text{background:#f5f8f8;padding:11px 13px;border-left:3px solid #258270;border-radius:4px;margin:10px 0;color:#294b55;font-family:Georgia,serif;font-size:17px;line-height:1.6}
+@media(max-width:760px){main{margin:18px auto;padding:0 12px 28px}.layout{grid-template-columns:1fr;gap:12px}.card{padding:18px}.passage{font-size:21px;line-height:1.85}.head{font-size:20px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:24px}header{padding:12px}.tabs button{font-size:13px;padding:6px 10px}.brand{font-size:16px}.code{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="brand">语境猜词 <small>七年级—八年级上 · 词义与证据</small></div><nav class="tabs" aria-label="切换模式"><button id="studentTab" class="active" aria-current="page">学生练习</button><button id="teacherTab">教师报告查询</button></nav></div></header>
+<main id="app"></main>
+<div id="live" class="screenreader" aria-live="polite"></div>
+<script>
+"use strict";
+const ITEMS=[
+  {
+    "word": "expect",
+    "parts": [
+      "Our class will have a basketball game on Friday.",
+      "We have won our last three games.",
+      "Jack [expects] our team to win again.",
+      "He thinks we will get more points than the other team."
+    ],
+    "choices": [
+      "ask someone to do something",
+      "think something will happen",
+      "tell someone about the past",
+      "stop doing something"
+    ],
+    "answer": 1,
+    "clues": [
+      3
+    ],
+    "type": "同义线索",
+    "cn": "expect：预料、预计；期待",
+    "why": "最后一句 He thinks we will get more points ... 说明 Jack 认为球队将来会赢，因此 expect 表示预料、预计。前一句为他的判断提供背景；直接的释义证据是最后一句。",
+    "tip": "expect sb. to do sth.：预料或期待某人做某事；expect to do sth.：预计自己做某事。"
+  },
+  {
+    "word": "close",
+    "parts": [
+      "Lucy goes to school on foot every day.",
+      "Her school is very [close] to her home.",
+      "It takes her only two minutes to walk there.",
+      "She often gets to school early."
+    ],
+    "choices": [
+      "not open",
+      "too big",
+      "not far away",
+      "very quiet"
+    ],
+    "answer": 2,
+    "clues": [
+      2
+    ],
+    "type": "具体距离",
+    "cn": "close：近的，靠近的（形容词）",
+    "why": "只需要步行两分钟便能到校，说明学校离家很近。这里 is close to 表示位置近，而不是关闭。",
+    "tip": "be close to + 地点：离……近。close the window 中的 close 是动词，表示关闭。"
+  },
+  {
+    "word": "as",
+    "parts": [
+      "Dad was making breakfast in the kitchen.",
+      "[As] he was cutting some bread, the phone rang.",
+      "The phone started to ring while he was cutting the bread.",
+      "I answered the phone for him."
+    ],
+    "choices": [
+      "when",
+      "because",
+      "before",
+      "after"
+    ],
+    "answer": 0,
+    "clues": [
+      2
+    ],
+    "type": "时间关系",
+    "cn": "as：当……时（此处相当于 when）",
+    "why": "第三句的 while 说明切面包与电话响发生在同一段时间，因此 as 在本句中引导时间状语从句，等于 when。",
+    "tip": "As I was walking home, it began to rain. = When I was walking home, it began to rain."
+  },
+  {
+    "word": "ago",
+    "parts": [
+      "Today is Friday.",
+      "May cannot find her watch.",
+      "She tells me, “I lost it two days [ago].”",
+      "She lost it on Wednesday."
+    ],
+    "choices": [
+      "later",
+      "every day",
+      "at this time",
+      "before now"
+    ],
+    "answer": 3,
+    "clues": [
+      0,
+      3
+    ],
+    "type": "时间定位",
+    "cn": "ago：以前（从现在往前数）",
+    "why": "今天是星期五，她在星期三弄丢了手表。星期三是星期五的两天前，所以 two days ago 是两天前。",
+    "tip": "时间段 + ago：过去多少时间，常用一般过去时；in two days：两天后。"
+  },
+  {
+    "word": "save",
+    "parts": [
+      "Amy wants to buy a new bag.",
+      "She decides to [save] money.",
+      "She puts five yuan in a box every week and does not spend it.",
+      "She will use that money to buy the bag next month."
+    ],
+    "choices": [
+      "keep money to use later",
+      "give money to other people",
+      "use all your money now",
+      "get money from a friend"
+    ],
+    "answer": 0,
+    "clues": [
+      2,
+      3
+    ],
+    "type": "行为与结果",
+    "cn": "save money：攒钱、存钱",
+    "why": "每周把钱放进盒子里而不花掉，并准备下个月用它买包。这些线索说明 save money 是把钱留到以后用。",
+    "tip": "save money for sth.：为某物攒钱；save money 也可表示省钱。"
+  },
+  {
+    "word": "or",
+    "parts": [
+      "Mom is getting ready to make a fruit salad.",
+      "There aren't any apples [or] bananas in the kitchen.",
+      "She looks in all the bags but finds no apples and no bananas.",
+      "She goes to the supermarket."
+    ],
+    "choices": [
+      "There are only apples.",
+      "There are only bananas.",
+      "There are no apples and no bananas.",
+      "There are both apples and bananas."
+    ],
+    "answer": 2,
+    "clues": [
+      2
+    ],
+    "type": "否定关系",
+    "cn": "not ... or ...：在这里表示两项都没有",
+    "why": "no apples and no bananas 明确说明苹果和香蕉都没有。因此否定句中表达两项都不时，通常用 or 而不是 and。",
+    "tip": "I have apples and bananas. → I don't have apples or bananas."
+  },
+  {
+    "word": "memory",
+    "parts": [
+      "My grandpa is seventy years old.",
+      "He still has a very good [memory].",
+      "He can remember the names of all his old school friends after many years.",
+      "We often talk about his school life."
+    ],
+    "choices": [
+      "how well you sing",
+      "how well you remember things",
+      "how well you run",
+      "how well you make friends"
+    ],
+    "answer": 1,
+    "clues": [
+      2
+    ],
+    "type": "举例解释",
+    "cn": "memory：记忆力（名词）",
+    "why": "爷爷多年后仍能记住老同学的名字，说明他的记忆力很好。",
+    "tip": "have a good memory：记忆力好；remember (v.)：记得。"
+  },
+  {
+    "word": "memorize",
+    "parts": [
+      "Lily has an English test tomorrow.",
+      "She wants to [memorize] ten new words tonight.",
+      "She reads and writes them again and again until she can spell them without looking at her book.",
+      "Then she goes to bed."
+    ],
+    "choices": [
+      "write new words once",
+      "look for new words",
+      "read words very fast",
+      "learn something and remember it"
+    ],
+    "answer": 3,
+    "clues": [
+      2
+    ],
+    "type": "过程与结果",
+    "cn": "memorize：记住、背熟（动词）",
+    "why": "她反复读写单词，直到不看书也能拼写出来。这就是把东西记牢的过程。",
+    "tip": "memory 是名词；memorize 是动词。memorize new words：记住新单词。"
+  },
+  {
+    "word": "according to",
+    "parts": [
+      "Our teacher wrote on the board, “The class trip starts at eight.”",
+      "[According to] our teacher, we need to get to school before eight.",
+      "I will get up at six on that day.",
+      "I am really happy about the trip."
+    ],
+    "choices": [
+      "as someone says or writes",
+      "at the same time",
+      "next to someone",
+      "for the first time"
+    ],
+    "answer": 0,
+    "clues": [
+      0
+    ],
+    "type": "信息来源",
+    "cn": "according to：根据；据……所说",
+    "why": "第一句说明八点出发是老师写在黑板上的信息。第二句是根据老师写的内容推断到校时间。",
+    "tip": "According to + 人/资料：根据……。例如 according to the map。"
+  },
+  {
+    "word": "refer to",
+    "parts": [
+      "I want to make a kite, but I don't know how.",
+      "Dad says, “[Refer to] the book on the table.”",
+      "I open the book and look at the pictures to learn how to make the kite.",
+      "Soon I have a nice kite."
+    ],
+    "choices": [
+      "give a book to someone",
+      "put something away",
+      "look at something to find an answer",
+      "write a new book"
+    ],
+    "answer": 2,
+    "clues": [
+      2
+    ],
+    "type": "动作解释",
+    "cn": "refer to：查阅、参考",
+    "why": "孩子打开书、看图片，通过查阅书上的内容来学习制作风筝，因此 refer to 在此处表示查阅、参考。",
+    "tip": "refer to a book / a map / a dictionary：查阅书、地图、词典。"
+  },
+  {
+    "word": "believe in",
+    "parts": [
+      "Peter is afraid of the English speaking test.",
+      "He thinks he cannot do well.",
+      "His sister says, “I [believe in] you, Peter.”",
+      "She is sure he can do well if he keeps practising."
+    ],
+    "choices": [
+      "think a person is always right",
+      "think a person can do well",
+      "know a person's name",
+      "ask a person for help"
+    ],
+    "answer": 1,
+    "clues": [
+      3
+    ],
+    "type": "同义线索",
+    "cn": "believe in sb.：信任某人，对某人有信心",
+    "why": "妹妹确信他只要坚持练习就能表现好，说明她相信 Peter 的能力。",
+    "tip": "believe sb.：相信某人说的话；believe in sb.：信任某人、相信某人的能力。"
+  },
+  {
+    "word": "Where there is a will, there is a way.",
+    "parts": [
+      "Sam wanted to learn to swim, but he could not swim at all.",
+      "He asked his cousin for help and went to the pool every weekend.",
+      "When something was hard, he did not stop but tried again.",
+      "Two months later, he could swim well.",
+      "His mother said, “[Where there is a will, there is a way.]”"
+    ],
+    "choices": [
+      "We should do only easy things.",
+      "We can learn everything in one day.",
+      "It is better to stop when things are hard.",
+      "If you really want to do something, keep trying and you may find a way."
+    ],
+    "answer": 3,
+    "clues": [
+      1,
+      2,
+      3
+    ],
+    "type": "故事寓意",
+    "cn": "Where there is a will, there is a way.：有志者，事竟成。",
+    "why": "Sam 主动寻求帮助、坚持练习、遇到困难继续尝试，最后学会游泳。这些行为和结果共同体现这句谚语的含义。will 在这里是名词，表示意志或决心。",
+    "tip": "谚语题先找人物做了什么、怎样克服困难、最后结果如何，再归纳寓意。"
+  }
+];
+const L="ABCDEFGHIJKLMNOPQRSTUVWXYZ", KEY="context-clue-trainer-20261219-pep-v2", app=document.getElementById("app"), live=document.getElementById("live");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>esc(s).replace(/\[([^\]]+)\]/g,'<strong class="target">$1</strong>');
+const plain=s=>s.replace(/\[([^\]]+)\]/g,"$1");
+const setsame=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function fresh(){return {records:[],i:0,stage:0,choice:null,selected:[]}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.records)&&s.records.length<=ITEMS.length&&Number.isInteger(s.i)&&s.i>=0&&s.i<ITEMS.length&&[0,1,2,3].includes(s.stage))return s}catch{}return fresh()}
+let state=load(),mode="student";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
+function announce(s){live.textContent=s}
+function switchMode(m){mode=m;document.getElementById("studentTab").classList.toggle("active",m==="student");document.getElementById("teacherTab").classList.toggle("active",m==="teacher");document.getElementById("studentTab").setAttribute("aria-current",m==="student"?"page":"false");document.getElementById("teacherTab").setAttribute("aria-current",m==="teacher"?"page":"false");render();window.scrollTo({top:0,behavior:"instant"})}
+document.getElementById("studentTab").onclick=()=>switchMode("student");document.getElementById("teacherTab").onclick=()=>switchMode("teacher");
+function evidenceOK(q,selected){return setsame(selected,q.clues)}
+function encode(records){if(records.length!==ITEMS.length)throw Error("Incomplete");let n=0n;records.forEach((r,i)=>{n=n*8n+BigInt(r.choice*2+(r.evidence?1:0))});let code="";for(let j=0;j<8;j++){code=L[Number(n%26n)]+code;n/=26n}if(n>0n)throw Error("Overflow");return code+check(code)}
+function check(s){let h=542;for(let i=0;i<s.length;i++)h=(h*41+(L.indexOf(s[i])+1)*(i+7))%676;return L[Math.floor(h/26)]+L[h%26]}
+function decode(code){const s=code.toUpperCase().replace(/\s/g,"");if(!/^[A-Z]{10}$/.test(s)||s.slice(8)!==check(s.slice(0,8)))throw Error("报告码不正确，请核对 10 个英文字母。");let n=0n;for(const ch of s.slice(0,8))n=n*26n+BigInt(L.indexOf(ch));if(n>=8n**BigInt(ITEMS.length))throw Error("此报告码不属于本套练习。");const rec=[];for(let i=ITEMS.length-1;i>=0;i--){let d=Number(n%8n);n/=8n;rec[i]={choice:Math.floor(d/2),evidence:!!(d%2)}}return rec}
+function score(records){return records.reduce((a,r,i)=>{const m=r.choice===ITEMS[i].answer;a.meaning+=m?1:0;a.evidence+=r.evidence?1:0;a.both+=m&&r.evidence?1:0;return a},{meaning:0,evidence:0,both:0})}
+function updateChoice(n){state.choice=n;save();document.querySelectorAll(".option").forEach((el,i)=>{el.classList.toggle("selected",i===n);el.setAttribute("aria-pressed",String(i===n))});document.getElementById("nextStep").disabled=false}
+function setStage(n){state.stage=n;save();render();if(window.innerWidth<761)window.scrollTo({top:0,behavior:"instant"})}
+function toggleClue(n){if(state.stage!==1)return;state.selected=state.selected.includes(n)?state.selected.filter(x=>x!==n):[...state.selected,n];save();const b=document.querySelector('[data-clue="'+n+'"]');b.classList.toggle("chosen",state.selected.includes(n));b.setAttribute("aria-pressed",String(state.selected.includes(n)));document.getElementById("count").textContent="已选 "+state.selected.length+" 处";document.getElementById("submit").disabled=state.selected.length===0;announce("已选 "+state.selected.length+" 处证据")}
+function grade(){if(state.stage!==1||state.choice===null||!state.selected.length)return;const q=ITEMS[state.i];state.records[state.i]={choice:state.choice,selected:[...state.selected],evidence:evidenceOK(q,state.selected)};setStage(2);announce("已提交，词义与证据反馈已显示")}
+function next(){if(state.i===ITEMS.length-1){setStage(3)}else{state.i++;state.choice=null;state.selected=[];setStage(0)}window.scrollTo({top:0,behavior:"instant"})}
+function restart(){if(confirm("确定从第 1 题重新开始吗？本次练习记录会被清除。")){state=fresh();save();render();window.scrollTo({top:0,behavior:"instant"})}}
+function evidenceText(q){return q.clues.map(i=>plain(q.parts[i])).join(" ")}
+function passage(q,stage,selected){return q.parts.map((p,i)=>{const used=selected.includes(i),right=q.clues.includes(i);if(stage===1)return '<button type="button" class="clue '+(used?"chosen":"")+'" data-clue="'+i+'" aria-pressed="'+used+'" onclick="toggleClue('+i+')">'+fmt(p)+'</button>';if(stage===2){const c=right?(used?"correct":"missed"):(used?"wrong":"");return '<span class="clue review '+c+'">'+fmt(p)+'</span>'}return fmt(p)}).join(" ")}
+function stepLabels(stage){return '<div class="steps"><span class="step '+(stage===0?"on":"done")+'">1. 判断词义</span><span class="step '+(stage===1?"on":stage===2?"done":"")+'">2. 标记证据</span><span class="step '+(stage===2?"on":"")+'">3. 反馈</span></div>'}
+function renderQuestion(){
+  const q=ITEMS[state.i],stage=state.stage,r=state.records[state.i];
+  const question=q.word.startsWith("or")?"结合原文，下面哪一项准确表达了含 or 的否定句？":"加粗词语在这段文章中的意思是什么？";
+  const right=stage===0?'<p class="section-label">第一步</p><h2 class="head">'+question+'</h2><p class="hint">选出最符合语境的一项，不要词对词地翻译。</p>'+q.choices.map((o,i)=>'<button type="button" class="option '+(state.choice===i?"selected":"")+'" aria-pressed="'+(state.choice===i)+'" onclick="updateChoice('+i+')"><span class="letter">'+L[i]+'</span><span>'+esc(o)+'</span></button>').join("")+'<div class="actions"><button class="btn" id="nextStep" onclick="setStage(1)" '+(state.choice===null?"disabled":"")+'>下一步：找证据</button></div>':
+  stage===1?'<p class="section-label">第二步</p><h2 class="head">哪部分原文能帮助你判断词义？</h2><p class="hint">在文章中点击最有帮助的句子或短语。可以多选，也可再次点击取消。</p><div class="notice">你的词义选择：<strong>'+L[state.choice]+'. '+esc(q.choices[state.choice])+'</strong></div><p class="hint">请选择最直接的关键证据；有些题需要结合两处或多处线索。不要把整篇文章都选上。</p><div class="actions"><span class="meta" id="count">已选 '+state.selected.length+' 处</span><button class="btn secondary" onclick="setStage(0)">返回选词义</button><button class="btn" id="submit" onclick="grade()" '+(!state.selected.length?"disabled":"")+'>提交并查看反馈</button></div>':
+  '<p class="section-label">本题反馈</p><h2 class="head">'+(r.choice===q.answer&&r.evidence?"词义和证据都正确！":"看看哪里需要修正")+'</h2><div class="result '+(r.choice===q.answer?"":"bad")+'"><strong class="'+(r.choice===q.answer?"goodtext":"badtext")+'">'+(r.choice===q.answer?"✓ 词义正确":"✗ 词义错误")+'</strong><div class="detail">你的选择：'+L[r.choice]+'. '+esc(q.choices[r.choice])+'</div><div class="detail">正确答案：'+L[q.answer]+'. '+esc(q.choices[q.answer])+'</div><div class="detail">'+esc(q.cn)+'</div></div><div class="result '+(r.evidence?"":"bad")+'"><strong class="'+(r.evidence?"goodtext":"badtext")+'">'+(r.evidence?"✓ 证据完整且准确":"✗ 证据有遗漏或多选")+'</strong><div class="detail">线索类型：'+esc(q.type)+'</div><div class="detail">'+esc(q.why)+'</div><div class="evidence-text">'+esc(evidenceText(q))+'</div></div><div class="notice"><b>用法提醒：</b>'+esc(q.tip)+'</div><div class="actions"><button class="btn" onclick="next()">'+(state.i===ITEMS.length-1?"完成并生成报告":"下一题")+'</button></div>';
+  const pct=Math.round((state.records.length/ITEMS.length)*100);
+  app.innerHTML='<div class="topline"><span class="meta">第 '+(state.i+1)+' / '+ITEMS.length+' 题</span><div class="progress" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div class="bar" style="width:'+pct+'%"></div></div><span class="meta">已完成 '+state.records.length+' 题</span></div>'+stepLabels(stage)+'<div class="layout"><section class="card"><p class="section-label">'+(stage===1?"点击原文，标出线索":"阅读短文")+'</p><div class="passage" id="passage">'+passage(q,stage,state.selected)+'</div>'+(stage===2?'<div class="legend"><span><i class="dot" style="background:#d8f0dd"></i>选对的线索</span><span><i class="dot" style="background:#fff0c8"></i>漏选的线索</span><span><i class="dot" style="background:#ffe0da"></i>多选的内容</span></div>':stage===1?'<p class="hint">黄色为你已标记的证据。每个可点击片段都能单独取消。</p>':'<p class="hint">留意前后句、解释、举例和逻辑关系。</p>')+'</section><section class="card">'+right+'</section></div><div class="footer"><button class="btn secondary small" onclick="restart()">重新开始</button></div>';
+}
+function reportRows(records,showSelections){return records.map((r,i)=>{const q=ITEMS[i],m=r.choice===q.answer;return '<details class="report-row" '+(!m||!r.evidence?"open":"")+'><summary><span><b>'+(i+1)+'. '+esc(q.word)+'</b> <span class="meta">('+esc(q.type)+')</span></span><span class="mark">'+(m?"词义 ✓":"词义 ✗")+' · '+(r.evidence?"证据 ✓":"证据 ✗")+'　▾</span></summary><div class="detail">学生词义：'+L[r.choice]+'. '+esc(q.choices[r.choice])+'</div><div class="detail">正确词义：'+L[q.answer]+'. '+esc(q.choices[q.answer])+' · '+esc(q.cn)+'</div>'+(showSelections?'<div class="detail">学生标记：'+esc(r.selected.map(j=>plain(q.parts[j])).join(" ")||"无")+'</div>':'')+'<div class="evidence-text">'+esc(evidenceText(q))+'</div><p class="detail">'+esc(q.why)+'</p><p class="detail"><b>用法提醒：</b>'+esc(q.tip)+'</p></details>'}).join("")}
+function statCards(records){const s=score(records);return '<div class="stats"><div class="stat"><b>'+s.meaning+'/'+ITEMS.length+'</b><span>词义判断</span></div><div class="stat"><b>'+s.evidence+'/'+ITEMS.length+'</b><span>证据定位</span></div><div class="stat"><b>'+s.both+'/'+ITEMS.length+'</b><span>双项均正确</span></div></div>'}
+function reportText(records,withSelections){const s=score(records);let out="语境猜词训练报告\n词义 "+s.meaning+"/12；证据 "+s.evidence+"/12；双项 "+s.both+"/12\n报告码："+encode(records)+"\n";records.forEach((r,i)=>{const q=ITEMS[i];out+="\n"+(i+1)+". "+q.word+" | 词义"+(r.choice===q.answer?"正确":"错误")+" | 证据"+(r.evidence?"正确":"错误")+"\n学生词义："+q.choices[r.choice]+"\n正确词义："+q.choices[q.answer]+"\n"+(withSelections?"学生标记："+r.selected.map(j=>plain(q.parts[j])).join(" ")+"\n":"")+"正确证据："+evidenceText(q)+"\n"}) ;return out}
+async function copyText(t,status){try{await navigator.clipboard.writeText(t);document.getElementById(status).textContent="已复制"}catch{const el=document.createElement("textarea");el.value=t;document.body.appendChild(el);el.select();let ok=false;try{ok=document.execCommand("copy")}catch{}el.remove();document.getElementById(status).textContent=ok?"已复制":"自动复制不可用，请手动复制屏幕上的内容。"}}
+function renderReport(){const records=state.records,code=encode(records);app.innerHTML='<section class="card"><div class="report-head"><div><p class="section-label">练习完成</p><h1 class="head">词义与证据报告</h1><p class="hint">两个维度分开计分。猜对词义不等于找对证据。</p></div><button class="btn secondary small" onclick="restart()">重新练习</button></div>'+statCards(records)+'<hr class="divider"><h2 class="head" style="font-size:18px">教师报告码</h2><p class="hint">把以下 10 个字母发给老师。老师须在同一版本 HTML 的教师报告查询中查看逐题结果。</p><div class="report-code"><code class="code" id="reportCode">'+code+'</code><button class="btn" onclick="copyText(encode(state.records),\'copyState\')">复制报告码</button><button class="btn secondary" onclick="copyText(reportText(state.records,true),\'copyState\')">复制完整报告</button></div><div class="status" id="copyState" aria-live="polite"></div><hr class="divider"><h2 class="head" style="font-size:18px">逐题分析</h2><p class="hint">错题默认展开；点击任意词语查看解释与证据。</p>'+reportRows(records,true)+'</section>'}
+function renderTeacher(){app.innerHTML='<section class="card"><p class="section-label">教师端</p><h1 class="head">教师报告查询</h1><p class="hint">粘贴学生从本版练习生成的 10 位字母码，无需登录或联网。</p><form class="teacher-input" id="teacherForm"><label class="screenreader" for="teacherCode">学生报告码</label><input id="teacherCode" placeholder="输入报告码" maxlength="20" autocomplete="off" spellcheck="false" required><button type="submit" class="btn">查询报告</button></form><p id="teacherStatus" class="status" aria-live="polite"></p><div id="teacherResults"></div><p class="footer">报告码记录每题学生选择及证据是否完全正确。若需要知道学生具体点击了哪段原文，请让学生另外复制完整报告。</p></section>';document.getElementById("teacherForm").onsubmit=e=>{e.preventDefault();try{const r=decode(document.getElementById("teacherCode").value);document.getElementById("teacherStatus").textContent="报告已解析";document.getElementById("teacherResults").innerHTML=statCards(r)+reportRows(r,false)}catch(err){document.getElementById("teacherStatus").textContent=err.message;document.getElementById("teacherResults").innerHTML=""}}}
+function render(){if(mode==="teacher")return renderTeacher();if(state.stage===3)return renderReport();renderQuestion()}
+render();
+</script>
+</body>
+</html>
